@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Solo para el icono de la bandeja (NotifyIcon) -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>pliego.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Diego</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Evita que "Application", "Point", etc. sean ambiguos entre WPF y WinForms -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+    <Resource Include="pliego.ico" />
+    <InternalsVisibleTo Include="Pliego.Tests" />
+  </ItemGroup>
+</Project>

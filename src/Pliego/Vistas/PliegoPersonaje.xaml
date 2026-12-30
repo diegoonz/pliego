@@ -1,0 +1,106 @@
+<UserControl x:Class="Pliego.Vistas.PliegoPersonaje"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Pliego.Vistas">
+    <!--
+        Umbra, el espíritu nocturno que guarda tus cosas. Pixel art en una rejilla de 40x40 donde cada píxel
+        mide 6 unidades (240 / 40). Los dibujos están en SpritesUmbra.cs; aquí solo se colocan las capas.
+        Se conservan los nombres de la mascota anterior (Todo, Cuerpo, Respiro, Mirada, Parpado...) para que
+        las animaciones sigan funcionando.
+        EdgeMode=Aliased: bordes de píxel duros, sin difuminar.
+    -->
+    <Viewbox RenderOptions.EdgeMode="Aliased">
+        <!-- 240 de ancho; los 50 de arriba son aire para el papel que cae y las "z" -->
+        <Canvas Width="240" Height="290">
+            <Canvas Canvas.Top="50" Width="240" Height="240">
+
+                <!-- Sombra en el suelo: flota, así que va algo separada -->
+                <Ellipse x:Name="Sombra" Canvas.Left="60" Canvas.Top="220" Width="120" Height="12" Fill="#55000000"
+                         RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <ScaleTransform x:Name="SombraEscala"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <Canvas x:Name="Todo">
+                    <Canvas.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="EntradaEscala" CenterX="120" CenterY="216"/>
+                            <TranslateTransform x:Name="EntradaMover"/>
+                        </TransformGroup>
+                    </Canvas.RenderTransform>
+
+                    <Canvas x:Name="Cuerpo">
+                        <Canvas.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="Respiro" CenterX="120" CenterY="216"/>
+                                <ScaleTransform x:Name="Golpe" CenterX="120" CenterY="216"/>
+                                <RotateTransform x:Name="Giro" CenterX="120" CenterY="216"/>
+                                <TranslateTransform x:Name="Salto"/>
+                                <TranslateTransform x:Name="Flote"/>
+                            </TransformGroup>
+                        </Canvas.RenderTransform>
+
+                        <!-- Zona casi invisible para que sea fácil soltarle cosas -->
+                        <Rectangle Canvas.Left="20" Canvas.Top="44" Width="200" Height="176" Fill="#01000000"/>
+
+                        <!-- Manos flotantes, cada una con su propio vaivén -->
+                        <v:Pixeles x:Name="ManoIzquierda" Canvas.Left="0" Canvas.Top="144">
+                            <v:Pixeles.RenderTransform><TranslateTransform x:Name="ManoIzqMover"/></v:Pixeles.RenderTransform>
+                        </v:Pixeles>
+                        <v:Pixeles x:Name="ManoDerecha" Canvas.Left="204" Canvas.Top="144">
+                            <v:Pixeles.RenderTransform><TranslateTransform x:Name="ManoDerMover"/></v:Pixeles.RenderTransform>
+                        </v:Pixeles>
+
+                        <v:Pixeles x:Name="Capa" Canvas.Left="24" Canvas.Top="30"/>
+
+                        <!-- La cara: todo lo que va dentro de la capucha -->
+                        <Canvas x:Name="Cara" Canvas.Left="24" Canvas.Top="30">
+                            <Canvas>
+                                <Canvas.RenderTransform>
+                                    <TranslateTransform x:Name="Mirada"/>
+                                </Canvas.RenderTransform>
+
+                                <v:Pixeles x:Name="Ojos">
+                                    <v:Pixeles.RenderTransform>
+                                        <ScaleTransform x:Name="Parpado" CenterY="78"/>
+                                    </v:Pixeles.RenderTransform>
+                                </v:Pixeles>
+                                <v:Pixeles x:Name="OjosDormido" Visibility="Collapsed"/>
+                                <v:Pixeles x:Name="OjosFeliz" Visibility="Collapsed"/>
+                            </Canvas>
+
+                            <!-- Sin boca normalmente: es un espíritu. Aparece al sonreír o al tragar. -->
+                            <Canvas x:Name="Sonrisa"/>
+                            <v:Pixeles x:Name="SonrisaGrande" Visibility="Collapsed"/>
+                            <Canvas x:Name="BocaDormida" Visibility="Collapsed"/>
+                            <v:Pixeles x:Name="Boca" Visibility="Collapsed"/>
+                        </Canvas>
+
+                        <!-- Candado: hay PIN y está bloqueado -->
+                        <v:Pixeles x:Name="Candado" Visibility="Collapsed" Canvas.Left="160" Canvas.Top="170" Lado="5"/>
+                    </Canvas>
+                </Canvas>
+
+                <!-- Papel que cae dentro de la capucha al comer -->
+                <Canvas x:Name="Papel" Opacity="0" IsHitTestVisible="False">
+                    <Canvas.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="PapelEscala" CenterX="120" CenterY="60"/>
+                            <RotateTransform x:Name="PapelGiro" CenterX="120" CenterY="60"/>
+                            <TranslateTransform x:Name="PapelMover"/>
+                        </TransformGroup>
+                    </Canvas.RenderTransform>
+                    <v:Pixeles x:Name="PapelDibujo" Canvas.Left="102" Canvas.Top="40" Lado="5"/>
+                </Canvas>
+
+                <v:Pixeles x:Name="Zeta1" Canvas.Left="186" Canvas.Top="40" Lado="4" Opacity="0">
+                    <v:Pixeles.RenderTransform><TranslateTransform/></v:Pixeles.RenderTransform>
+                </v:Pixeles>
+                <v:Pixeles x:Name="Zeta2" Canvas.Left="204" Canvas.Top="18" Lado="5" Opacity="0">
+                    <v:Pixeles.RenderTransform><TranslateTransform/></v:Pixeles.RenderTransform>
+                </v:Pixeles>
+            </Canvas>
+        </Canvas>
+    </Viewbox>
+</UserControl>
